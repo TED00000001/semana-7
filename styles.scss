@@ -1,0 +1,95 @@
+//variables
+$color1: #34db58;
+$color2: #2a272b;
+$color3: #0d0d0d;
+$color4: #e67f30;
+$color5: #f3f3f0;
+$font-family: 'Arial', sans-serif;
+$base-margin: 16px;
+$padding-base:10px;
+//funciones
+@function px($value) {
+  @return $value * 2px;
+}
+@function rem($pixels) {
+  @return $pixels / 16px + rem;
+}
+//mixinssss
+@mixin mix1 {
+  background-color: $color2;
+   border: 4px solid $color3;
+   margin: 0 auto;
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   align-items: center;
+   overflow-x: auto;
+   max-width: auto;
+}
+@mixin mix2($bordradio, $espacio) {
+   border-radius: $bordradio;
+   gap: $espacio;
+}
+//cuerpooo
+body {
+  background-color: $color4;
+  font-family: $font-family;
+  color: $color1;
+  margin: $base-margin;
+  padding: $padding-base;
+  text-align: center; 
+}
+//cajaaaaa
+.caja {
+  margin: $base-margin;
+  max-width: 200px;
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 15px;
+  background-color: rgb(39, 42, 102);
+  img {
+    width: 200px;    
+    height: 300px;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+  }
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px $color5;
+  }
+}
+//contenedores
+.container1{
+   background-color: $color2;
+   border: 4px solid $color3;
+   border-radius: 10px;
+   margin: 0 auto;
+   gap: 20px;
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   align-items: center;
+   overflow-x: auto;
+   max-width: auto;
+  
+}
+.container2{
+   background-color: $color2;
+   border: px(2) solid $color3;
+   border-radius: px(6);
+   margin: 0 auto;
+   gap: rem(16px);
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   align-items: center;
+   overflow-x: auto;
+   max-width: auto;
+}
+.container3{
+   @include mix1;
+   @include mix2(10px, 20px);
+}
